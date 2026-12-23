@@ -1443,7 +1443,16 @@
             return;
           }
 
-          const hasExternal = fb.loaded && fb.frames.length > 0;
+          const readyFrames = fb.frames.filter(function (im) {
+          return im && im.complete && im.naturalWidth > 0;
+          });
+          const hasExternal = (fb.loaded && fb.frames.length > 0) || readyFrames.length > 0;
+          if (hasExternal) {
+          fb.stageEl.classList.add('has-flipbook');
+          } else {
+          fb.stageEl.classList.remove('has-flipbook');
+          }
+
           if (hasExternal) {
             fb.stageEl.classList.add('has-flipbook');
           } else {
