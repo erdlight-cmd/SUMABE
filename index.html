@@ -844,6 +844,18 @@
         border-radius: 18px;
       }
     }
+    #brand-logo.brand-logo {
+  min-height: 76px;
+  padding: 8px 16px;
+}
+#logo-img {
+  height: 64px !important;
+  width: auto !important;
+  max-height: none !important;
+  max-width: 280px !important;
+  object-fit: contain;
+  display: block;
+}
   </style>
 </head>
 <body>
@@ -1210,16 +1222,10 @@
         return Math.max(0, Math.min(1, v));
       }
 
-      // Logo fallback chain: logo svg.svg -> Лого1.png -> styled text fallback
-      let logoFallbackTried = false;
+      // Logo fallback: logo svg.svg -> styled text fallback
       logoImgEl.addEventListener('error', function () {
-        if (logoImgEl.dataset.objectUrl) return;
-        if (!logoFallbackTried) {
-          logoFallbackTried = true;
-          logoImgEl.src = 'Лого1.png';
-        } else {
-          brandLogoEl.classList.add('is-fallback');
-        }
+  if (logoImgEl.dataset.objectUrl) return;
+  brandLogoEl.classList.add('is-fallback');
       });
 
       logoImgEl.addEventListener('load', function () {
