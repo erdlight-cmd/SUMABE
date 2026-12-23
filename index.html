@@ -1269,6 +1269,18 @@
         stage.dataset.index = String(idx);
         stage.dataset.scene = scene.code;
         stage.style.background = scene.bg;
+const MONTSE_PHOTOS = {
+  '01': '01 Montse Hola.jpeg',
+  '02': '02 Montse Sempre el mateix.jpeg',
+  '03': 'Montse Una proposta diferent.jpeg',
+  '04': 'Montse La meva missió.jpeg',
+  '05': 'Montse La meva targeta.jpeg',
+  '06': 'Montse Ens preparem per al torneig!.jpeg',
+  '07': 'Montse Junts sumem més!.jpeg',
+  '08': 'Montse Coneixem impacte!.jpeg',
+  '09': 'Montse I ara... una nova missió!.jpeg'
+};
+const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
 
         stage.innerHTML =
           '<svg class="fallback-illustration" viewBox="0 0 1600 900" role="img" aria-label="Escena ' + scene.code + ' — Montse">' +
@@ -1279,7 +1291,7 @@
             '<text x="800" y="775" text-anchor="middle" fill="#12325B" font-size="24">' + scene.code + ' · ' + scene.title + '</text>' +
           '</svg>' +
           '<canvas id="canvas-' + scene.code + '" class="flipbook-canvas" aria-hidden="true"></canvas>' +
-          '<img id="photo-' + scene.code + '" class="photo" alt="Montse, escena ' + scene.code + ', Tarragona" />' +
+          (photoSrc ? '<img id="photo-' + scene.code + '" class="photo" src="' + encodeURI(photoSrc) + '" alt="Montse, escena ' + scene.code + ', Tarragona" onerror="this.style.display=\'none\'" />' : '') +
           '<div class="scrim" aria-hidden="true"></div>' +
           '<div class="copy-overlay">' +
             '<' + headingTag + ' data-tw-group="' + scene.code + '" data-tw-index="0">' + scene.title + '</' + headingTag + '>' +
