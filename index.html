@@ -1299,7 +1299,7 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
             '<text x="800" y="775" text-anchor="middle" fill="#12325B" font-size="24">' + scene.code + ' · ' + scene.title + '</text>' +
           '</svg>' +
           '<canvas id="canvas-' + scene.code + '" class="flipbook-canvas" aria-hidden="true"></canvas>' +
-          (photoSrc ? '<img id="photo-' + scene.code + '" class="photo" src="' + encodeURI(photoSrc) + '" alt="Montse, escena ' + scene.code + ', Tarragona" onerror="this.style.display=\'none\'" />' : '') +
+          (photoSrc ? '<img id="photo-' + scene.code + '" class="photo" src="' + encodeURIComponent(photoSrc) + '" alt="Montse, escena ' + scene.code + ', Tarragona" onerror="this.style.display=\'none\'" />' : '') +
           '<div class="scrim" aria-hidden="true"></div>' +
           '<div class="copy-overlay">' +
             '<' + headingTag + ' data-tw-group="' + scene.code + '" data-tw-index="0">' + scene.title + '</' + headingTag + '>' +
