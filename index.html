@@ -219,9 +219,11 @@
       display: inline-flex;
       align-items: center;
       text-decoration: none;
-      padding: 0;
-      border-radius: 0;
-      background: transparent;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(243, 217, 197, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .brand-logo img {
@@ -842,6 +844,10 @@
         border-radius: 18px;
       }
     }
+    #brand-logo.brand-logo {
+  min-height: 92px;
+  padding: 10px 18px;
+}
 #logo-img {
   height: 80px !important;
   width: auto !important;
@@ -1322,7 +1328,6 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
         segBtn.type = 'button';
         segBtn.dataset.scene = scene.code;
         segBtn.setAttribute('aria-label', 'Escena ' + scene.code);
-        let activeIndex = 0;
         function scrollToScene(index) {
   const targetIndex = Number(index);
   if (Number.isNaN(targetIndex)) return;
@@ -1341,25 +1346,23 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
     stage.classList.toggle('is-active', i === clamped);
   });
 
-  const targetStage = currentStages[clamped];
-const sectionEl = document.getElementById('story-section');
+  const stepEl =
+    document.querySelector(`[data-scene-index="${clamped}"]`) ||
+    document.querySelectorAll('.step, [data-step]')[clamped];
 
-if (sectionEl && currentStages.length > 1) {
-  const sectionTop = sectionEl.offsetTop;
-  const scrollableHeight = Math.max(0, sectionEl.offsetHeight - window.innerHeight);
-  const ratio = clamped / (currentStages.length - 1);
-  const targetY = sectionTop + scrollableHeight * ratio;
-  window.scrollTo({ top: targetY, behavior: 'smooth' });
-} else if (targetStage && typeof targetStage.scrollIntoView === 'function') {
-  targetStage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (stepEl && typeof stepEl.scrollIntoView === 'function') {
+    stepEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
         segBtn.addEventListener('click', function () {
           scrollToScene(idx);
         });
         segmentsEl.appendChild(segBtn);
+      });
 
       const stages = Array.from(deckEl.querySelectorAll('.stage-layer'));
       const totalScenes = SCENES.length;
+      let activeIndex = 0;
 
       // =========================================
       // Flipbook HTML5 <canvas> Scrubbing Engine
