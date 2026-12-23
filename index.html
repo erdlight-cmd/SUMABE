@@ -1479,7 +1479,7 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
           const idx = Math.min(fb.frames.length - 1, Math.max(0, Math.round(fb.currentFrame)));
           const frameImg = fb.frames[idx];
           if (frameImg && frameImg.complete && frameImg.naturalWidth > 0) {
-            drawFittedImage(ctx, frameImg, w, h, isScene01, 1, 0, 0, 0.5, isScene02 ? 0.58 : 0.5);
+            drawFittedImage(ctx, frameImg, w, h, false, 1, 0, 0, 0.5, isScene02 ? 0.58 : 0.5);
             return;
           }
         }
@@ -1493,7 +1493,7 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
 
         if (hasPhoto) {
           const posY = isScene02 ? 0.58 : 0.5;
-          drawFittedImage(ctx, fb.imgEl, w, h, isScene01, zoom, panX, panY, isScene02 ? 0.54 : 0.5, posY);
+          drawFittedImage(ctx, fb.imgEl, w, h, false, zoom, panX, panY, isScene02 ? 0.54 : 0.5, posY);
         } else {
           // Subtle layered editorial wash when no photo is loaded yet
           ctx.save();
