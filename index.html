@@ -1328,6 +1328,32 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
         segBtn.type = 'button';
         segBtn.dataset.scene = scene.code;
         segBtn.setAttribute('aria-label', 'Escena ' + scene.code);
+        function scrollToScene(index) {
+  const targetIndex = Number(index);
+  if (Number.isNaN(targetIndex)) return;
+
+  const currentStages = Array.from(document.querySelectorAll('.stage-layer'));
+  if (!currentStages.length) return;
+
+  const clamped = Math.max(0, Math.min(currentStages.length - 1, targetIndex));
+
+  if (typeof activeIndex !== 'undefined') {
+    activeIndex = clamped;
+  }
+
+  currentStages.forEach((stage, i) => {
+    stage.classList.toggle('is-visible', i === clamped);
+    stage.classList.toggle('is-active', i === clamped);
+  });
+
+  const stepEl =
+    document.querySelector(`[data-scene-index="${clamped}"]`) ||
+    document.querySelectorAll('.step, [data-step]')[clamped];
+
+  if (stepEl && typeof stepEl.scrollIntoView === 'function') {
+    stepEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
         segBtn.addEventListener('click', function () {
           scrollToScene(idx);
         });
@@ -1342,7 +1368,11 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
       // Flipbook HTML5 <canvas> Scrubbing Engine
       // =========================================
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let flipbookEnabled = !reducedMotion;
+      const STORAGE_KEY = 'sumabe_view_mode';
+      const savedMode = localStorage.getItem(STORAGE_KEY);
+      const isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+      const initialMode = savedMode || (isMobileViewport || reducedMotion ? 'static' : 'flipbook');
+      let flipbookEnabled = (initialMode === 'flipbook');
       let showDebugHud = false;
 
       const flipbookBadge = document.createElement('button');
@@ -1364,6 +1394,7 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
           return;
         }
         flipbookEnabled = !flipbookEnabled;
+        localStorage.setItem(STORAGE_KEY, flipbookEnabled ? 'flipbook' : 'static');
         flipbookBadge.setAttribute('aria-pressed', String(flipbookEnabled));
         flipbookBadge.textContent = flipbookEnabled ? 'FLIPBOOK' : 'STATIC';
         stages.forEach(function (st) {
