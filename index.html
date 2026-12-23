@@ -1294,7 +1294,18 @@
       const stages = deckEl ? Array.from(deckEl.querySelectorAll('.stage-layer')) : [];
       const totalScenes = SCENES.length;
       let activeIndex = 0;
-
+      window.MONTSE_FLIPBOOK_CONFIG = window.MONTSE_FLIPBOOK_CONFIG || {};
+      window.MONTSE_FLIPBOOK_CONFIG['01'] = [
+      'montse-01.jpeg',
+      'montse-02.jpeg',
+      'montse-03.jpeg',
+      'montse-04.jpeg',
+      'montse-05.jpeg',
+      'montse-06.jpeg',
+      'montse-07.jpeg',
+      'montse-08.jpeg',
+      'montse-09.jpeg'
+      ];
       // =========================================
       // Flipbook HTML5 <canvas> Scrubbing Engine
 // =========================================
