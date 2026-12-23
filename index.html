@@ -1340,13 +1340,17 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
     stage.classList.toggle('is-active', i === clamped);
   });
 
-  const stepEl =
-    document.querySelector(`[data-scene-index="${clamped}"]`) ||
-    document.querySelectorAll('.step, [data-step]')[clamped];
+  const targetStage = currentStages[clamped];
+const sectionEl = document.getElementById('story-section');
 
-  if (stepEl && typeof stepEl.scrollIntoView === 'function') {
-    stepEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+if (sectionEl && currentStages.length > 1) {
+  const sectionTop = sectionEl.offsetTop;
+  const scrollableHeight = Math.max(0, sectionEl.offsetHeight - window.innerHeight);
+  const ratio = clamped / (currentStages.length - 1);
+  const targetY = sectionTop + scrollableHeight * ratio;
+  window.scrollTo({ top: targetY, behavior: 'smooth' });
+} else if (targetStage && typeof targetStage.scrollIntoView === 'function') {
+  targetStage.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
         segBtn.addEventListener('click', function () {
           scrollToScene(idx);
