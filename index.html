@@ -1513,12 +1513,11 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
           }
 
           const hasExternal = fb.loaded && fb.frames.length > 0;
-          const hasPhoto = fb.stageEl.classList.contains('has-photo');
-          if (hasExternal || hasPhoto) {
-            fb.stageEl.classList.add('has-flipbook');
-          } else {
-            fb.stageEl.classList.remove('has-flipbook');
-          }
+      if (hasExternal) {
+        fb.stageEl.classList.add('has-flipbook');
+      } else {
+        fb.stageEl.classList.remove('has-flipbook');
+      }
 
           if (isNear) {
             const lerpFactor = reducedMotion ? 1 : 0.16;
