@@ -1305,7 +1305,23 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
             '<' + headingTag + ' data-tw-group="' + scene.code + '" data-tw-index="0">' + scene.title + '</' + headingTag + '>' +
             linesHtml +
           '</div>';
+      if (photoSrc) {
+        const photoEl = stage.querySelector('img.photo');
+        stage.classList.add('has-photo');
 
+        if (photoEl) {
+          photoEl.addEventListener('load', function () {
+            stage.classList.add('has-photo');
+          });
+          photoEl.addEventListener('error', function () {
+            stage.classList.remove('has-photo');
+            photoEl.style.display = 'none';
+          });
+          if (photoEl.complete && photoEl.naturalWidth > 0) {
+            stage.classList.add('has-photo');
+          }
+        }
+      }
         deckEl.appendChild(stage);
 
         const segBtn = document.createElement('button');
