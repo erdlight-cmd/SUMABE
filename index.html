@@ -1435,8 +1435,25 @@
 
       function tickFlipbookLoop() {
         sceneFlipbooks.forEach(function (fb, i) {
-          const isNear = Math.abs(i - activeIndex) <= 1;
-          if (!fb.stageEl) return;
+        const isNear = Math.abs(i - activeIndex) <= 1;
+        if (!fb.stageEl) return;
+        if (i === 0 && !window.__fb0Logged) {
+        window.__fb0Logged = true;
+        console.log('fb0-debug', {
+        flipbookEnabled: flipbookEnabled,
+        loaded: fb.loaded,
+        manifestLen: fb.manifest ? fb.manifest.length : 0,
+        framesLen: fb.frames ? fb.frames.length : 0,
+        readyCount: (fb.frames || []).filter(function (im) {
+          return im && im.complete && im.naturalWidth > 0;
+        }).length
+      });
+    }
+
+    if (!flipbookEnabled) {
+      fb.stageEl.classList.remove('has-flipbook');
+      return;
+    }
 
           if (!flipbookEnabled) {
             fb.stageEl.classList.remove('has-flipbook');
