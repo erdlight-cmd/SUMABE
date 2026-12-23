@@ -1302,7 +1302,7 @@
       const STORAGE_KEY = 'sumabe_view_mode';
       const savedMode = localStorage.getItem(STORAGE_KEY);
       const isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-      const initialMode = savedMode || (isMobileViewport || reducedMotion ? 'static' : 'flipbook');
+      const initialMode = savedMode || (reducedMotion ? 'static' : 'flipbook');
       const flipbookEnabled = (initialMode === 'flipbook');
 
       const sceneFlipbooks = SCENES.map(function (scene, idx) {
