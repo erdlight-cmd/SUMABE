@@ -804,15 +804,11 @@
 }
 
 .stage-layer.has-photo .flipbook-canvas {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 2;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-
-.stage-layer.has-flipbook .flipbook-canvas,
-.stage-layer.is-flipping .flipbook-canvas {
   opacity: 1;
   pointer-events: auto;
 }
