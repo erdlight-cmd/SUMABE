@@ -1325,32 +1325,42 @@ const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
         segBtn.type = 'button';
         segBtn.dataset.scene = scene.code;
         segBtn.setAttribute('aria-label', 'Escena ' + scene.code);
-        function scrollToScene(index) {
-  const targetIndex = Number(index);
-  if (Number.isNaN(targetIndex)) return;
+          function scrollToScene(index) {
+          const targetIndex = Number(index);
+          if (Number.isNaN(targetIndex)) return;
 
-  const currentStages = Array.from(document.querySelectorAll('.stage-layer'));
-  if (!currentStages.length) return;
+          const currentStages = Array.from(document.querySelectorAll('.stage-layer'));
+          const total = Math.max(1, currentStages.length || (typeof SCENES !== 'undefined' ? SCENES.length : 9));
+          const clamped = Math.max(0, Math.min(total - 1, targetIndex));
 
-  const clamped = Math.max(0, Math.min(currentStages.length - 1, targetIndex));
+          if (typeof activeIndex !== 'undefined') {
+            activeIndex = clamped;
+          }
 
-  if (typeof activeIndex !== 'undefined') {
-    activeIndex = clamped;
-  }
+          currentStages.forEach((stage, i) => {
+            stage.classList.toggle('is-visible', i === clamped);
+            stage.classList.toggle('is-active', i === clamped);
+          });
 
-  currentStages.forEach((stage, i) => {
-    stage.classList.toggle('is-visible', i === clamped);
-    stage.classList.toggle('is-active', i === clamped);
-  });
+          const stepEl =
+            document.querySelector(`[data-scene-index="${clamped}"]`) ||
+            document.querySelectorAll('.step, [data-step]')[clamped];
 
-  const stepEl =
-    document.querySelector(`[data-scene-index="${clamped}"]`) ||
-    document.querySelectorAll('.step, [data-step]')[clamped];
+          if (stepEl && typeof stepEl.scrollIntoView === 'function') {
+            stepEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
 
-  if (stepEl && typeof stepEl.scrollIntoView === 'function') {
-    stepEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
+          const storySection = document.querySelector('.story-section');
+          if (!storySection) return;
+
+          const maxScroll = Math.max(0, storySection.offsetHeight - window.innerHeight);
+          const progress = total > 1 ? clamped / (total - 1) : 0;
+          const targetTop = storySection.offsetTop + maxScroll * progress;
+
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        }
+
         segBtn.addEventListener('click', function () {
           scrollToScene(idx);
         });
