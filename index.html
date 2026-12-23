@@ -858,7 +858,7 @@
 }
 .loader-bar,
 .upload-bar,
-.controls-bar,
+#controls-bar,
 [class*="upload"],
 [class*="loader"] {
   display: none !important;
@@ -1108,7 +1108,7 @@
   </aside>
 
   <!-- Floating Upload & Reset Controls -->
-  <div id="controls-bar" class="controls">
+  <div id="controls-bar" class="controls" style="display: none !important;">
     <label class="btn" for="logo-file">Carregar Logo</label>
     <input id="logo-file" type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp" hidden />
     <label class="btn primary" for="file-active">Carregar JPEG</label>
