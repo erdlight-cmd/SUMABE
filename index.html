@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SUMA BÉ — Escenes 01–09 (Montse Scrollytelling)</title>
+  <title>SUMA BÉ — Social Innovation Lab</title>
   <style>
     :root {
       --bg: #F3D9C5;
@@ -24,6 +24,7 @@
       color: var(--navy);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -33,6 +34,77 @@
       color: var(--navy);
       /* overflow-x: clip preserves position: sticky inside .story-section */
       overflow-x: clip;
+    }
+
+    /* =========================================
+       Section 0: Hero Landing Screen
+       ========================================= */
+    .hero-section {
+      position: relative;
+      z-index: 15;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(5rem, 9vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+      background: #F7E3D2;
+      color: var(--navy);
+      border-bottom: 1px solid rgba(18, 50, 91, 0.08);
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero-eyebrow {
+      margin: 0;
+      font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lilac);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.8rem, 6.2vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .hero-lead {
+      margin: 0;
+      max-width: 62ch;
+      font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+      line-height: 1.6;
+      color: #2B4566;
+    }
+
+    .hero-cta {
+      align-self: flex-start;
+      margin-top: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.95rem 1.55rem;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 10px 24px rgba(18, 50, 91, 0.14);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      background: #1B4478;
+      transform: translateY(-2px);
     }
 
     /* =========================================
@@ -845,32 +917,48 @@
         border-radius: 18px;
       }
     }
-#logo-img {
-  height: 80px !important;
-  width: auto !important;
-  max-height: none !important;
-  max-width: 340px !important;
-  object-fit: contain;
-  display: block;
-}
-.loader-bar,
-.upload-bar,
-#controls-bar,
-[class*="upload"],
-[class*="loader"] {
-  display: none !important;
-}
 
+    #logo-img {
+      height: 80px !important;
+      width: auto !important;
+      max-height: none !important;
+      max-width: 340px !important;
+      object-fit: contain;
+      display: block;
+    }
+
+    .loader-bar,
+    .upload-bar,
+    #controls-bar,
+    [class*="upload"],
+    [class*="loader"] {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
   <!-- Fixed Top Brand Bar -->
   <header class="top-bar">
-    <a id="brand-logo" class="brand-logo" href="#top" aria-label="SUMA BÉ">
+    <a id="brand-logo" class="brand-logo" href="#hero" aria-label="SUMA BÉ">
       <img id="logo-img" src="logo_svg.svg" alt="SUMA BÉ" />
       <span class="brand-fallback">SUMA <span>BÉ</span></span>
     </a>
   </header>
+
+  <!-- Section 0: Hero Landing Screen -->
+  <section id="hero" class="hero-section" aria-label="Presentació SUMA BÉ">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">SUMA BÉ - SOCIAL INNOVATION LAB</p>
+      <h1 class="hero-title">Petites accions.<br />Grans canvis.</h1>
+      <p class="hero-lead">
+        Som un laboratori d'innovació social amb un propòsit clar. Detectem oportunitats de canvi, desenvolupem idees creatives i les transformem en solucions sostenibles amb impacte positiu.
+      </p>
+      <a class="hero-cta" href="#story-section">
+        <span>Descobreix SUMA BÉ JOCS</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
 
   <!-- Section 1: 9-Scene Sticky Scrollytelling Deck -->
   <section id="story-section" class="story-section" aria-label="Història de la Montse">
@@ -988,13 +1076,10 @@
         <article class="kpi-card">
           <div class="kpi-icon" aria-hidden="true">
             <svg viewBox="0 0 88 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Figure 1 (highlighted in Lavanda Social #9586BD) -->
               <circle cx="14" cy="9" r="5" fill="#9586BD" />
               <path d="M5 35V24C5 19.58 8.58 16 13 16H15C19.42 16 23 19.58 23 24V35H5Z" fill="#9586BD" />
-              <!-- Figure 2 (muted gray-navy) -->
               <circle cx="44" cy="9" r="5" fill="rgba(18, 50, 91, 0.22)" />
               <path d="M35 35V24C35 19.58 38.58 16 43 16H45C49.42 16 53 19.58 53 24V35H35Z" fill="rgba(18, 50, 91, 0.22)" />
-              <!-- Figure 3 (muted gray-navy) -->
               <circle cx="74" cy="9" r="5" fill="rgba(18, 50, 91, 0.22)" />
               <path d="M65 35V24C65 19.58 68.58 16 73 16H75C79.42 16 83 19.58 83 24V35H65Z" fill="rgba(18, 50, 91, 0.22)" />
             </svg>
@@ -1006,10 +1091,8 @@
         <article class="kpi-card">
           <div class="kpi-icon" aria-hidden="true">
             <svg viewBox="0 0 44 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Stylized fractured bone in Blau Profund (#12325B) -->
               <path d="M12.5 8.5C10.8 6.8 8 6.8 6.3 8.5C4.6 10.2 4.6 13 6.3 14.7C5.1 16.4 5.3 18.8 6.9 20.4C8.6 22.1 11.4 22.1 13.1 20.4L18.4 15.1L14.5 11.2L12.5 8.5Z" fill="#12325B" />
               <path d="M31.5 31.5C33.2 33.2 36 33.2 37.7 31.5C39.4 29.8 39.4 27 37.7 25.3C38.9 23.6 38.7 21.2 37.1 19.6C35.4 17.9 32.6 17.9 30.9 19.6L25.6 24.9L29.5 28.8L31.5 31.5Z" fill="#12325B" />
-              <!-- Fracture crack accent in Lavanda Social (#9586BD) -->
               <path d="M22 9L19.5 17.5H24.5L21.5 26" stroke="#9586BD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M16.5 22.5L13 26" stroke="#9586BD" stroke-width="2" stroke-linecap="round" opacity="0.7" />
               <path d="M27.5 14L31 10.5" stroke="#9586BD" stroke-width="2" stroke-linecap="round" opacity="0.7" />
@@ -1022,12 +1105,9 @@
         <article class="kpi-card">
           <div class="kpi-icon" aria-hidden="true">
             <svg viewBox="0 0 46 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Stylized pelvis/hip silhouette in Blau Profund (#12325B) -->
               <path d="M12 10C15 10 18.5 13 23 13C27.5 13 31 10 34 10C37.5 10 40 13 39.5 17C39 20.5 36.5 22.5 33.5 23C31 23.4 28 21.5 23 21.5C18 21.5 15 23.4 12.5 23C9.5 22.5 7 20.5 6.5 17C6 13 8.5 10 12 10Z" fill="#12325B" />
-              <!-- Left femur / intact hip joint -->
               <circle cx="13.5" cy="24.5" r="3" fill="#12325B" />
               <path d="M13.5 27.5V35" stroke="#12325B" stroke-width="4.5" stroke-linecap="round" />
-              <!-- Right femur / fractured hip joint highlighted in Lavanda Social (#9586BD) -->
               <circle cx="32.5" cy="24.5" r="3" fill="#9586BD" />
               <path d="M32.5 27.5V35" stroke="#12325B" stroke-width="4.5" stroke-linecap="round" />
               <path d="M27.5 22L31 25L28.5 28L33.5 30.5" stroke="#9586BD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
@@ -1041,7 +1121,6 @@
         <article class="kpi-card">
           <div class="kpi-icon" aria-hidden="true">
             <svg viewBox="0 0 42 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Minimalist alert/warning badge in Blau Profund (#12325B) & Lavanda Social (#9586BD) -->
               <path d="M18.18 6.96C19.44 4.78 22.56 4.78 23.82 6.96L37.14 30.04C38.4 32.22 36.83 35 34.32 35H7.68C5.17 35 3.6 32.22 4.86 30.04L18.18 6.96Z" fill="rgba(18, 50, 91, 0.08)" stroke="#12325B" stroke-width="2.6" stroke-linejoin="round" />
               <path d="M21 15V23.5" stroke="#9586BD" stroke-width="3.2" stroke-linecap="round" />
               <circle cx="21" cy="29" r="1.9" fill="#9586BD" />
@@ -1100,7 +1179,7 @@
   </section>
 
   <!-- Right Vertical Progress Rail -->
-  <aside id="hud-rail" class="hud-rail-right" aria-label="Progrés de la història">
+  <aside id="hud-rail" class="hud-rail-right is-hidden" aria-label="Progrés de la història">
     <div id="hud-segments" class="hud-segments"></div>
   </aside>
 
@@ -1184,585 +1263,4 @@
           title: 'JUNTS SUMEM MÉS!',
           lines: [
             'Els nostres punts se sumen i avancem cap a un objectiu compartit.',
-            'Amb el suport de les empreses i entitats col·laboradores, podem fer realitat la nostra missió.'
-          ],
-          bg: '#E3DFEE',
-          accent: '#527292'
-        },
-        {
-          code: '08',
-          title: "CONEIXEM L'IMPACTE!",
-          lines: [
-            'Al final de la temporada, descobrim què hem aconseguit entre tots.',
-            "I potser tindré l'oportunitat de conèixer els infants que han rebut el nostre suport!"
-          ],
-          bg: '#F3DEC9',
-          accent: '#9586BD'
-        },
-        {
-          code: '09',
-          title: 'I ARA... UNA NOVA MISSIÓ!',
-          lines: [
-            "Una temporada s'acaba, però n'arriba una altra!",
-            'Encara tinc moltes ganes de jugar, participar i descobrir noves missions!'
-          ],
-          bg: '#F3D9C5',
-          accent: '#12325B',
-          wave: true
-        }
-      ];
-
-      const storySection = document.getElementById('story-section');
-      const deckEl = document.getElementById('stage-deck');
-      const hudRail = document.getElementById('hud-rail');
-      const controlsBar = document.getElementById('controls-bar');
-      const segmentsEl = document.getElementById('hud-segments');
-      const fileInput = document.getElementById('file-active');
-      const resetBtn = document.getElementById('reset-active');
-      const brandLogoEl = document.getElementById('brand-logo');
-      const logoImgEl = document.getElementById('logo-img');
-      const logoFileInput = document.getElementById('logo-file');
-
-      function clamp01(v) {
-        return Math.max(0, Math.min(1, v));
-      }
-
-      // Logo fallback: logo svg.svg -> styled text fallback
-      logoImgEl.addEventListener('error', function () {
-  if (logoImgEl.dataset.objectUrl) return;
-  brandLogoEl.classList.add('is-fallback');
-      });
-
-      logoImgEl.addEventListener('load', function () {
-        brandLogoEl.classList.remove('is-fallback');
-      });
-
-      logoFileInput.addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        if (logoImgEl.dataset.objectUrl) {
-          URL.revokeObjectURL(logoImgEl.dataset.objectUrl);
-        }
-        const url = URL.createObjectURL(file);
-        logoImgEl.dataset.objectUrl = url;
-        logoImgEl.src = url;
-        brandLogoEl.classList.remove('is-fallback');
-      });
-
-      brandLogoEl.addEventListener('click', function (e) {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      // Build all 9 scene layers and right progress rail buttons
-      SCENES.forEach(function (scene, idx) {
-        const headingTag = idx === 0 ? 'h1' : 'h2';
-        const waveArm = scene.wave
-          ? '<path d="M 885 415 L 965 335" stroke="#12325B" stroke-width="18" stroke-linecap="round" opacity="0.35" />'
-          : '';
-
-        const linesHtml = scene.lines.map(function (line, i) {
-          const isLast = i === scene.lines.length - 1;
-          const cls = isLast ? ' class="is-last-line"' : '';
-          const content = isLast ? '<strong>' + line + '</strong>' : line;
-          return '<p' + cls + ' data-tw-group="' + scene.code + '" data-tw-index="' + (i + 1) + '">' + content + '</p>';
-        }).join('');
-
-        const stage = document.createElement('section');
-        stage.id = 'stage-' + scene.code;
-        stage.className = 'stage-layer' + (idx === 0 ? ' is-visible' : '');
-        stage.dataset.index = String(idx);
-        stage.dataset.scene = scene.code;
-        stage.style.background = scene.bg;
- const MONTSE_PHOTOS = {
-  '01': 'montse-01.jpeg',
-  '02': 'montse-02.jpeg',
-  '03': 'montse-03.jpeg',
-  '04': 'montse-04.jpeg',
-  '05': 'montse-05.jpeg',
-  '06': 'montse-06.jpeg',
-  '07': 'montse-07.jpeg',
-  '08': 'montse-08.jpeg',
-  '09': 'montse-09.jpeg'
-};
-const photoSrc = MONTSE_PHOTOS[String(scene.code)] || '';
-
-        stage.innerHTML =
-          '<svg class="fallback-illustration" viewBox="0 0 1600 900" role="img" aria-label="Escena ' + scene.code + ' — Montse">' +
-            '<rect width="1600" height="900" fill="' + scene.bg + '" />' +
-            '<circle cx="800" cy="240" r="78" fill="' + scene.accent + '" opacity="0.22" />' +
-            '<rect x="715" y="340" width="170" height="360" rx="48" fill="#12325B" opacity="0.18" />' +
-            waveArm +
-            '<text x="800" y="775" text-anchor="middle" fill="#12325B" font-size="24">' + scene.code + ' · ' + scene.title + '</text>' +
-          '</svg>' +
-          '<canvas id="canvas-' + scene.code + '" class="flipbook-canvas" aria-hidden="true"></canvas>' +
-          (photoSrc ? '<img id="photo-' + scene.code + '" class="photo" src="' + encodeURIComponent(photoSrc) + '" alt="Montse, escena ' + scene.code + ', Tarragona" onerror="this.style.display=\'none\'" />' : '') +
-          '<div class="scrim" aria-hidden="true"></div>' +
-          '<div class="copy-overlay">' +
-            '<' + headingTag + ' data-tw-group="' + scene.code + '" data-tw-index="0">' + scene.title + '</' + headingTag + '>' +
-            linesHtml +
-          '</div>';
-      if (photoSrc) {
-        const photoEl = stage.querySelector('img.photo');
-        stage.classList.add('has-photo');
-
-        if (photoEl) {
-          photoEl.addEventListener('load', function () {
-            stage.classList.add('has-photo');
-          });
-          photoEl.addEventListener('error', function () {
-            stage.classList.remove('has-photo');
-            photoEl.style.display = 'none';
-          });
-          if (photoEl.complete && photoEl.naturalWidth > 0) {
-            stage.classList.add('has-photo');
-          }
-        }
-      }
-        deckEl.appendChild(stage);
-
-        const segBtn = document.createElement('button');
-        segBtn.type = 'button';
-        segBtn.dataset.scene = scene.code;
-        segBtn.setAttribute('aria-label', 'Escena ' + scene.code);
-          function scrollToScene(index) {
-          const targetIndex = Number(index);
-          if (Number.isNaN(targetIndex)) return;
-
-          const currentStages = Array.from(document.querySelectorAll('.stage-layer'));
-          const total = Math.max(1, currentStages.length || (typeof SCENES !== 'undefined' ? SCENES.length : 9));
-          const clamped = Math.max(0, Math.min(total - 1, targetIndex));
-
-          if (typeof activeIndex !== 'undefined') {
-            activeIndex = clamped;
-          }
-
-          currentStages.forEach((stage, i) => {
-            stage.classList.toggle('is-visible', i === clamped);
-            stage.classList.toggle('is-active', i === clamped);
-          });
-
-          const stepEl =
-            document.querySelector(`[data-scene-index="${clamped}"]`) ||
-            document.querySelectorAll('.step, [data-step]')[clamped];
-
-          if (stepEl && typeof stepEl.scrollIntoView === 'function') {
-            stepEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            return;
-          }
-
-          const storySection = document.querySelector('.story-section');
-          if (!storySection) return;
-
-          const maxScroll = Math.max(0, storySection.offsetHeight - window.innerHeight);
-          const progress = total > 1 ? clamped / (total - 1) : 0;
-          const targetTop = storySection.offsetTop + maxScroll * progress;
-
-          window.scrollTo({ top: targetTop, behavior: 'smooth' });
-        }
-
-        segBtn.addEventListener('click', function () {
-          scrollToScene(idx);
-        });
-        segmentsEl.appendChild(segBtn);
-      });
-
-      const stages = Array.from(deckEl.querySelectorAll('.stage-layer'));
-      const totalScenes = SCENES.length;
-      let activeIndex = 0;
-
-      // =========================================
-      // Flipbook HTML5 <canvas> Scrubbing Engine
-      // =========================================
-      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const STORAGE_KEY = 'sumabe_view_mode';
-      const savedMode = localStorage.getItem(STORAGE_KEY);
-      const isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-      const initialMode = savedMode || (isMobileViewport || reducedMotion ? 'static' : 'flipbook');
-      let flipbookEnabled = (initialMode === 'flipbook');
-      let showDebugHud = false;
-
-      const flipbookBadge = document.createElement('button');
-      flipbookBadge.type = 'button';
-      flipbookBadge.className = 'hud-flipbook-badge';
-      flipbookBadge.setAttribute('aria-pressed', String(flipbookEnabled));
-      flipbookBadge.title = 'Alterna scrub flipbook (clic: actiu/pausa · Shift+clic: debug)';
-      flipbookBadge.textContent = flipbookEnabled ? 'FLIPBOOK' : 'STATIC';
-      hudRail.appendChild(flipbookBadge);
-
-      const debugReadout = document.createElement('div');
-      debugReadout.style.cssText = 'display:none;margin-top:6px;padding:4px 6px;border-radius:8px;background:rgba(18,50,91,0.88);color:#fff;font-size:10px;line-height:1.3;text-align:center;';
-      hudRail.appendChild(debugReadout);
-
-      flipbookBadge.addEventListener('click', function (e) {
-        if (e.shiftKey) {
-          showDebugHud = !showDebugHud;
-          debugReadout.style.display = showDebugHud ? 'block' : 'none';
-          return;
-        }
-        flipbookEnabled = !flipbookEnabled;
-        localStorage.setItem(STORAGE_KEY, flipbookEnabled ? 'flipbook' : 'static');
-        flipbookBadge.setAttribute('aria-pressed', String(flipbookEnabled));
-        flipbookBadge.textContent = flipbookEnabled ? 'FLIPBOOK' : 'STATIC';
-        stages.forEach(function (st) {
-          st.classList.toggle('has-flipbook', flipbookEnabled);
-        });
-      });
-
-      const sceneFlipbooks = SCENES.map(function (scene, idx) {
-        const stageEl = document.getElementById('stage-' + scene.code);
-        const canvasEl = document.getElementById('canvas-' + scene.code);
-        const imgEl = document.getElementById('photo-' + scene.code);
-        const customManifest =
-          (window.MONTSE_FLIPBOOK_CONFIG && window.MONTSE_FLIPBOOK_CONFIG[scene.code]) ||
-          (stageEl && stageEl.dataset.frames ? stageEl.dataset.frames.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : null);
-
-        return {
-          index: idx,
-          code: scene.code,
-          scene: scene,
-          stageEl: stageEl,
-          canvasEl: canvasEl,
-          ctx: canvasEl ? canvasEl.getContext('2d') : null,
-          imgEl: imgEl,
-          manifest: customManifest,
-          frames: [],
-          loaded: false,
-          loading: false,
-          targetFrame: 0,
-          currentFrame: 0,
-          localProgress: 0,
-          virtualCount: customManifest && customManifest.length ? customManifest.length : 36
-        };
-      });
-
-      function resizeFlipbookCanvases() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        sceneFlipbooks.forEach(function (fb) {
-          if (!fb.canvasEl || !fb.stageEl) return;
-          const rect = fb.stageEl.getBoundingClientRect();
-          const w = Math.max(1, Math.round(rect.width * dpr));
-          const h = Math.max(1, Math.round(rect.height * dpr));
-          if (fb.canvasEl.width !== w || fb.canvasEl.height !== h) {
-            fb.canvasEl.width = w;
-            fb.canvasEl.height = h;
-          }
-        });
-      }
-
-      function loadSceneFrames(index) {
-        if (index < 0 || index >= sceneFlipbooks.length) return;
-        const fb = sceneFlipbooks[index];
-        if (fb.loaded || fb.loading || !fb.manifest || !fb.manifest.length) return;
-        fb.loading = true;
-        let completed = 0;
-        fb.manifest.forEach(function (src, fIdx) {
-          const im = new Image();
-          im.decoding = 'async';
-          im.onload = im.onerror = function () {
-            completed += 1;
-            if (completed === fb.manifest.length) {
-              fb.loaded = true;
-              fb.loading = false;
-            }
-          };
-          im.src = src;
-          fb.frames[fIdx] = im;
-        });
-      }
-
-      function drawProceduralFrame(fb, progress) {
-        const ctx = fb.ctx;
-        const canvas = fb.canvasEl;
-        if (!ctx || !canvas) return;
-        const w = canvas.width;
-        const h = canvas.height;
-        const isScene01 = fb.code === '01';
-        const isScene02 = fb.code === '02';
-
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = isScene01 ? '#F7E3D2' : fb.scene.bg;
-        ctx.fillRect(0, 0, w, h);
-
-        // External frame sequence if provided and ready
-        if (fb.loaded && fb.frames.length) {
-          const idx = Math.min(fb.frames.length - 1, Math.max(0, Math.round(fb.currentFrame)));
-          const frameImg = fb.frames[idx];
-          if (frameImg && frameImg.complete && frameImg.naturalWidth > 0) {
-            drawFittedImage(ctx, frameImg, w, h, false, 1, 0, 0, 0.5, isScene02 ? 0.58 : 0.5);
-            return;
-          }
-        }
-
-        // Fallback: Ken Burns + parallax micro-motion from uploaded/active photo
-        const hasPhoto = fb.stageEl && fb.stageEl.classList.contains('has-photo') && fb.imgEl && fb.imgEl.complete && fb.imgEl.naturalWidth > 0;
-        const ease = 0.5 - 0.5 * Math.cos(Math.PI * progress);
-        const zoom = isScene01 ? 1 + ease * 0.025 : 1.02 + ease * 0.07;
-        const panX = (progress - 0.5) * w * 0.03;
-        const panY = (0.5 - progress) * h * 0.025;
-
-        if (hasPhoto) {
-          const posY = isScene02 ? 0.58 : 0.5;
-          drawFittedImage(ctx, fb.imgEl, w, h, false, zoom, panX, panY, isScene02 ? 0.54 : 0.5, posY);
-        } else {
-          // Subtle layered editorial wash when no photo is loaded yet
-          ctx.save();
-          ctx.fillStyle = fb.scene.accent;
-          ctx.globalAlpha = 0.14 + ease * 0.08;
-          ctx.beginPath();
-          ctx.arc(w * (0.52 + (progress - 0.5) * 0.08), h * 0.34, Math.min(w, h) * 0.14, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      }
-
-      function drawFittedImage(ctx, img, w, h, containMode, zoom, panX, panY, anchorX, anchorY) {
-        const iw = img.naturalWidth;
-        const ih = img.naturalHeight;
-        if (!iw || !ih) return;
-
-        if (containMode) {
-          const padY = h * 0.06;
-          const availH = Math.max(1, h - padY * 2);
-          const scale = Math.min(w / iw, availH / ih) * zoom;
-          const dw = iw * scale;
-          const dh = ih * scale;
-          const dx = (w - dw) * anchorX + panX * 0.35;
-          const dy = padY + (availH - dh) * 0.5 + panY * 0.25;
-          ctx.drawImage(img, dx, dy, dw, dh);
-        } else {
-          const scale = Math.max(w / iw, h / ih) * zoom;
-          const dw = iw * scale;
-          const dh = ih * scale;
-          const dx = (w - dw) * anchorX + panX;
-          const dy = (h - dh) * anchorY + panY;
-          ctx.drawImage(img, dx, dy, dw, dh);
-        }
-      }
-
-      function tickFlipbookLoop() {
-        sceneFlipbooks.forEach(function (fb, i) {
-          const isNear = Math.abs(i - activeIndex) <= 1;
-          if (!fb.stageEl) return;
-
-          if (!flipbookEnabled) {
-            fb.stageEl.classList.remove('has-flipbook');
-            return;
-          }
-
-          const hasExternal = fb.loaded && fb.frames.length > 0;
-      if (hasExternal) {
-        fb.stageEl.classList.add('has-flipbook');
-      } else {
-        fb.stageEl.classList.remove('has-flipbook');
-      }
-
-          if (isNear) {
-            const lerpFactor = reducedMotion ? 1 : 0.16;
-            fb.currentFrame += (fb.targetFrame - fb.currentFrame) * lerpFactor;
-            drawProceduralFrame(fb, fb.localProgress);
-          }
-        });
-
-        if (showDebugHud) {
-          const activeFb = sceneFlipbooks[activeIndex];
-          if (activeFb) {
-            debugReadout.textContent =
-              'S' + activeFb.code +
-              ' · f:' + Math.round(activeFb.currentFrame) + '/' + (activeFb.virtualCount - 1) +
-              ' · p:' + activeFb.localProgress.toFixed(2);
-          }
-        }
-
-        window.requestAnimationFrame(tickFlipbookLoop);
-      }
-
-      resizeFlipbookCanvases();
-      window.addEventListener('resize', resizeFlipbookCanvases, { passive: true });
-      window.requestAnimationFrame(tickFlipbookLoop);
-
-      // Typewriter animation
-      const typedGroups = new Set();
-      const activeTimers = new Map();
-
-      function getTargetNode(el) {
-        return el.querySelector('strong') || el;
-      }
-
-      function removeCursor(groupCode) {
-        document.querySelectorAll('.tw-cursor[data-cursor-group="' + groupCode + '"]').forEach(function (c) {
-          c.remove();
-        });
-      }
-
-      function runTypewriter(code) {
-        if (typedGroups.has(code)) return;
-        typedGroups.add(code);
-
-        const els = Array.from(document.querySelectorAll('[data-tw-group="' + code + '"]'))
-          .sort(function (a, b) {
-            return Number(a.dataset.twIndex) - Number(b.dataset.twIndex);
-          });
-        const targets = els.map(getTargetNode);
-        const texts = targets.map(function (t) {
-          return t.textContent.trim();
-        });
-
-        if (reducedMotion || targets.length === 0) return;
-
-        if (activeTimers.has(code)) {
-          clearTimeout(activeTimers.get(code));
-        }
-
-        targets.forEach(function (t) {
-          t.textContent = '';
-        });
-        removeCursor(code);
-
-        const cursor = document.createElement('span');
-        cursor.className = 'tw-cursor';
-        cursor.dataset.cursorGroup = code;
-        cursor.setAttribute('aria-hidden', 'true');
-
-        let g = 0;
-        let c = 0;
-
-        function tick() {
-          const target = targets[g];
-          const full = texts[g];
-          if (!target) {
-            removeCursor(code);
-            return;
-          }
-          c += 1;
-          target.textContent = full.slice(0, c);
-          target.appendChild(cursor);
-
-          if (c < full.length) {
-            activeTimers.set(code, setTimeout(tick, 22));
-          } else {
-            g += 1;
-            c = 0;
-            if (g < targets.length) {
-              activeTimers.set(code, setTimeout(tick, 180));
-            } else {
-              activeTimers.set(code, setTimeout(function () {
-                removeCursor(code);
-              }, 900));
-            }
-          }
-        }
-
-        tick();
-      }
-
-      // Scroll-driven scene transitions strictly relative to .story-section
-      let rafId = null;
-
-      function updateFromScroll() {
-        rafId = null;
-        const rect = storySection.getBoundingClientRect();
-        const maxStoryScroll = Math.max(1, storySection.offsetHeight - window.innerHeight);
-        const rawProgress = -rect.top / maxStoryScroll;
-        const progress = clamp01(rawProgress);
-        const scaled = progress * (totalScenes - 1);
-        const current = Math.round(scaled);
-
-        // Hide right HUD rail and bottom-right controls once scrolled past story section
-        const hideHud = rect.bottom < window.innerHeight * 0.25;
-        hudRail.classList.toggle('is-hidden', hideHud);
-        controlsBar.classList.toggle('is-hidden', hideHud);
-
-        if (current !== activeIndex) {
-          activeIndex = current;
-        }
-
-        const activeCode = SCENES[activeIndex].code;
-        segmentsEl.querySelectorAll('button').forEach(function (btn, i) {
-          btn.classList.toggle('is-active', i === activeIndex);
-          btn.classList.toggle('is-visited', i < activeIndex);
-        });
-
-        // Update per-scene flipbook scrub targets & lazy-load neighbor sequences
-        loadSceneFrames(activeIndex);
-        loadSceneFrames(activeIndex + 1);
-        loadSceneFrames(activeIndex - 1);
-
-        sceneFlipbooks.forEach(function (fb, i) {
-          const segSpan = 1 / Math.max(1, totalScenes - 1);
-          const localP = clamp01(1 - Math.abs(progress - i * segSpan) / Math.max(segSpan, 0.0001));
-          fb.localProgress = localP;
-          fb.targetFrame = localP * Math.max(0, fb.virtualCount - 1);
-          if (reducedMotion) {
-            fb.currentFrame = fb.targetFrame;
-          }
-        });
-
-        runTypewriter(activeCode);
-
-        stages.forEach(function (stage, i) {
-          const copy = stage.querySelector('.copy-overlay');
-          const dist = Math.abs(scaled - i);
-          const visibility = clamp01(1 - dist);
-
-          stage.style.opacity = visibility.toFixed(3);
-          stage.classList.toggle('is-visible', visibility > 0.01);
-
-          if (copy) {
-            const textOffset = (1 - visibility) * 44;
-            copy.style.setProperty('--text-y', textOffset.toFixed(1) + 'px');
-            copy.style.setProperty('--text-o', clamp01(visibility * 1.15).toFixed(3));
-          }
-        });
-      }
-
-      window.addEventListener('scroll', function () {
-        if (!rafId) {
-          rafId = window.requestAnimationFrame(updateFromScroll);
-        }
-      }, { passive: true });
-
-      window.addEventListener('resize', updateFromScroll, { passive: true });
-
-      // Scene photo upload & reset
-      function revokeSceneUrl(imgEl) {
-        if (imgEl.dataset.objectUrl) {
-          URL.revokeObjectURL(imgEl.dataset.objectUrl);
-          delete imgEl.dataset.objectUrl;
-        }
-      }
-
-      fileInput.addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const code = SCENES[activeIndex].code;
-        const stageEl = document.getElementById('stage-' + code);
-        const imgEl = document.getElementById('photo-' + code);
-        if (!stageEl || !imgEl) return;
-        revokeSceneUrl(imgEl);
-        const url = URL.createObjectURL(file);
-        imgEl.dataset.objectUrl = url;
-        imgEl.src = url;
-        stageEl.classList.add('has-photo');
-      });
-
-      resetBtn.addEventListener('click', function () {
-        fileInput.value = '';
-        const code = SCENES[activeIndex].code;
-        const stageEl = document.getElementById('stage-' + code);
-        const imgEl = document.getElementById('photo-' + code);
-        if (!stageEl || !imgEl) return;
-        revokeSceneUrl(imgEl);
-        imgEl.removeAttribute('src');
-        stageEl.classList.remove('has-photo');
-      });
-
-      // Initialize Scene 01 immediately
-      loadSceneFrames(0);
-      loadSceneFrames(1);
-      runTypewriter('01');
-      updateFromScroll();
-    })();
-  </script>
-</body>
-</html>
+            'Amb el suport de les empreses i entitats col·laboradores, podem
